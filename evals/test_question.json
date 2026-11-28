@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is a training example in supervised learning?",
+    "ground_truth": "A training example is a pair (x^(i), y^(i)), where the superscript (i) is an index into the training set, not an exponent."
+  },
+  {
+    "question": "What is the difference between a regression problem and a classification problem?",
+    "ground_truth": "In a regression problem the target variable we are trying to predict is continuous, while in a classification problem y can take on only a small number of discrete values."
+  },
+  {
+    "question": "What is a hypothesis in this context?",
+    "ground_truth": "A hypothesis is a function h : X -> Y chosen so that h(x) is a good predictor of the corresponding value of y. It is called a hypothesis for historical reasons."
+  },
+  {
+    "question": "What do x and y represent in the supervised learning setup?",
+    "ground_truth": "x represents the input features (input variables) and y represents the target variable, the output we are trying to predict."
+  },
+  {
+    "question": "What is the hypothesis function for linear regression in compact form?",
+    "ground_truth": "With the intercept term x0 = 1, the hypothesis is h(x) = sum from i=0 to n of theta_i * x_i, which equals theta^T x. The theta_i are the parameters or weights."
+  },
+  {
+    "question": "Why is x0 set equal to 1?",
+    "ground_truth": "x0 is set to 1 as the intercept term, so that the hypothesis can be written compactly as theta^T x with the sum starting at i = 0."
+  },
+  {
+    "question": "What is the cost function used in linear regression?",
+    "ground_truth": "The least-squares cost function is J(theta) = (1/2) * sum from i=1 to m of (h_theta(x^(i)) - y^(i))^2. This is the cost function behind ordinary least squares regression."
+  },
+  {
+    "question": "What are the parameters theta also called?",
+    "ground_truth": "The parameters theta are also called weights, and they parameterize the space of linear functions mapping X to Y."
+  },
+  {
+    "question": "What is the gradient descent update rule?",
+    "ground_truth": "The update rule is theta_j := theta_j - alpha * (partial derivative of J(theta) with respect to theta_j), performed simultaneously for all j = 0 to n, where alpha is the learning rate."
+  },
+  {
+    "question": "What is the learning rate?",
+    "ground_truth": "The learning rate is alpha, the factor that scales the size of each step taken in the gradient descent update."
+  },
+  {
+    "question": "What is the LMS update rule for a single training example?",
+    "ground_truth": "The LMS (least mean squares), or Widrow-Hoff, rule is theta_j := theta_j + alpha * (y^(i) - h_theta(x^(i))) * x_j^(i). The magnitude of the update is proportional to the error term."
+  },
+  {
+    "question": "How does the size of the error affect the LMS update?",
+    "ground_truth": "The update magnitude is proportional to the error term, so a small error causes only a small change to the parameters, while a large error causes a larger change."
+  },
+  {
+    "question": "What is batch gradient descent?",
+    "ground_truth": "Batch gradient descent looks at every example in the entire training set on each step, using the update theta_j := theta_j + alpha * sum from i=1 to m of (y^(i) - h_theta(x^(i))) * x_j^(i)."
+  },
+  {
+    "question": "Does batch gradient descent find a global or local minimum for linear regression, and why?",
+    "ground_truth": "It converges to the global minimum because J is a convex quadratic function with a single global optimum and no other local optima, assuming the learning rate is not too large."
+  },
+  {
+    "question": "What is stochastic gradient descent?",
+    "ground_truth": "Stochastic (incremental) gradient descent updates the parameters using one training example at a time, looping through the data, rather than summing over the whole set each step."
+  },
+  {
+    "question": "Why is stochastic gradient descent often preferred over batch gradient descent for large datasets?",
+    "ground_truth": "On a large training set, stochastic gradient descent can make progress immediately and often gets close to the minimum much faster, so it is often preferred when m is large, even though it may never fully converge and instead oscillates around the minimum."
+  },
+  {
+    "question": "What are the normal equations?",
+    "ground_truth": "The normal equations are X^T X theta = X^T y, derived by setting the gradient of J to zero. Their closed-form solution for the parameters is theta = (X^T X)^(-1) X^T y."
+  },
+  {
+    "question": "What is the design matrix X?",
+    "ground_truth": "The design matrix X is an m-by-(n+1) matrix whose rows are the transposed input vectors (x^(i))^T for each training example."
+  },
+  {
+    "question": "What is the trace of a matrix and one of its key properties?",
+    "ground_truth": "The trace of a square matrix A is the sum of its diagonal entries, tr A = sum of A_ii. A key property is that tr AB = tr BA when the product is square; also tr A = tr A^T."
+  },
+  {
+    "question": "What is the probabilistic interpretation of least-squares regression described in these notes?",
+    "ground_truth": "This topic is not covered in the notes."
+  }
+]

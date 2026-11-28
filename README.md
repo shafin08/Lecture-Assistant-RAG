@@ -50,8 +50,8 @@ As a university student, lecture notes can easily pile up across courses and bef
 ## Getting Started
 
 ### Prerequisites
-*   **Docker Desktop:** You can download it here: https://www.docker.com/products/docker-desktop/
-*   **An OpenAI API key:** You can get one here: https://platform.openai.com/api-keys
+*   **Download Docker Desktop:** https://www.docker.com/products/docker-desktop/
+*   **Get an OpenAI API key here:** https://platform.openai.com/api-keys
 
 ### Setup
 1. **Clone the repository**
@@ -59,9 +59,9 @@ As a university student, lecture notes can easily pile up across courses and bef
   ```bash
    cp .env.example .env
    ```
-   Open .env and fill:
+   Open .env and fill in:
    - OPENAI_API_KEY: your OpenAI API key
-   - JWT_SECRET_KEY: a random secret. Generate one with:
+   - JWT_SECRET_KEY: Generate a random secret key with:
      ```bash
      python3 -c "import secrets; print(secrets.token_hex(32))"
      ```
@@ -70,8 +70,8 @@ As a university student, lecture notes can easily pile up across courses and bef
    ```bash
    docker compose up -d --build
    ```
-    The first build takes about 4 minutes, because it installs all the dependencies.
-4. **Open the app** at http://localhost:8501
+    The first build may takes a few minutes, because it installs all the dependencies.
+4. **Open the app** at http://localhost:8501,
     The backend needs a few seconds to start the first time. If the page says "Could not connect to the server", wait a moment and refresh.
 
 
