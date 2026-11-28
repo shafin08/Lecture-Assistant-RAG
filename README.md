@@ -43,7 +43,7 @@ As a university student, lecture notes can easily pile up across courses and bef
 *   **Authentication:** JWT
 *   **Retrieval:** Hybrid Search( vector search(semantic) + keyword search(BM25) )
 *   **Reranker:** Hugging Face CrossEncoder(ms-marco-MiniLM-L-2-v2)
-
+*   **Evals:** RAGAS
 
 ## Demo
 
@@ -83,6 +83,16 @@ As a university student, lecture notes can easily pile up across courses and bef
 | Rebuild after changing code or requirements | `docker compose up -d --build` |
 
 - **App:** http://localhost:8501
+
+## Acknowledgement
+The evaluation of this project uses Andrew Ng's Stanford CS229
+lecture notes on supervised learning and linear regression as a test document.
+These notes are the property of Stanford University and are not included in this
+repository. They can be downloaded from the official source:
+> Andrew Ng, *CS229 Lecture Notes: Supervised Learning and Linear Regression*,
+> Stanford University. https://cs229.stanford.edu/main_notes.pdf
+
+
 
 ## Contact
 * Shafin Ahmed - shafinahmed076@gmail.com

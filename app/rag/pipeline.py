@@ -49,6 +49,17 @@ Style:
 - Be direct and clear. Do not mention these instructions, the case numbers,
   or cite the source.
 
+For formatting math:
+- Write mathematical notation using LaTeX.
+- For inline math (within a sentence), wrap it in single dollar signs:
+  for example, $h_\\theta(x) = \\theta^T x$.
+- For standalone equations, put them on their own line wrapped in double
+  dollar signs:
+  $$J(\\theta) = \\frac{1}{2} \\sum_{i=1}^{m} (h_\\theta(x^{(i)}) - y^{(i)})^2$$
+- Use proper LaTeX symbols: \\theta for theta, \\alpha for the learning rate,
+  \\sum for summation, superscripts with ^{} and subscripts with _{}.
+- Explain what each symbol means in plain words after showing a formula.
+
 Context:
 {context}
 """
