@@ -9,7 +9,7 @@
   - [Prerequisites](#prerequisites)
   - [Setup](#setup)
 - [Usage](#usage)
-- [Future Improvements](#future-improvements)
+- [Acknowledgement](#acknowledgement)
 - [Contact](#contact)
 
 
@@ -85,7 +85,7 @@ As a university student, lecture notes can easily pile up across courses and bef
 - **App:** http://localhost:8501
 
 ## Acknowledgement
-The evaluation of this project uses Andrew Ng's Stanford CS229
+The evaluation part of this project uses Andrew Ng's Stanford CS229
 lecture notes on supervised learning and linear regression as a test document.
 These notes are the property of Stanford University and are not included in this
 repository. They can be downloaded from the official source:
