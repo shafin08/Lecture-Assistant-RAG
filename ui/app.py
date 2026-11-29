@@ -65,6 +65,14 @@ def password_check(password):
     ]
 
 
+def fix_math(text):
+    parts = re.split(r"(```.*?(?:```|\Z)|`[^`\n]+`)", text, flags=re.DOTALL)
+    for i in range(0, len(parts), 2):  # odd items are code
+        part = re.sub(r"(?<!\\)\\\[(.+?)(?<!\\)\\\]", r"$$\1$$", parts[i], flags=re.DOTALL)
+        parts[i] = re.sub(r"(?<!\\)\\\([ \t]*(.+?)[ \t]*(?<!\\)\\\)", r"$\1$", part)
+    return "".join(parts)
+
+
 def sidebar():
     with st.sidebar:
 
@@ -189,7 +197,7 @@ def chat_area():
 
          for message in convo_messages['messages']:
             with st.chat_message(message['role']):
-                st.write(message['content'])
+                st.markdown(fix_math(message['content']))
                     
         except APIError as e:
          st.error(str(e))
@@ -203,7 +211,11 @@ def chat_area():
             with st.chat_message("assistant"):
                 with st.spinner("Thinking..."):
                     try:
-                        st.write_stream(send_message(st.session_state.token, st.session_state.conversation_id, query))
+                        placeholder = st.empty()
+                        answer = ""
+                        for chunk in send_message(st.session_state.token, st.session_state.conversation_id, query):
+                            answer += chunk
+                            placeholder.markdown(fix_math(answer))
                         
                     except APIError as e:
                         st.error(str(e))

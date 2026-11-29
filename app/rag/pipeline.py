@@ -56,6 +56,7 @@ For formatting math:
 - For standalone equations, put them on their own line wrapped in double
   dollar signs:
   $$J(\\theta) = \\frac{1}{2} \\sum_{i=1}^{m} (h_\\theta(x^{(i)}) - y^{(i)})^2$$
+- Only use dollar signs for math. Never use \\( \\) or \\[ \\].
 - Use proper LaTeX symbols: \\theta for theta, \\alpha for the learning rate,
   \\sum for summation, superscripts with ^{} and subscripts with _{}.
 - Explain what each symbol means in plain words after showing a formula.
@@ -174,7 +175,7 @@ def ask_llm(query, vector_db, reranker, user_id, conversation_id, chathistory=[]
         llm_context = build_context(rerank_results)
 
         messages = [
-            SystemMessage(content=SYSTEM_PROMPT.format(context=llm_context))
+            SystemMessage(content=SYSTEM_PROMPT.replace("{context}", llm_context))
         ] 
         
         for chat in chathistory:
